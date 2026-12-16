@@ -1,0 +1,17 @@
+# Sin crates: sólo la biblioteca estándar de Rust y llamadas al sistema a mano.
+[package]
+name = "rtl8188eu"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.82"
+description = "Receive-only userspace driver and web panel for the TP-Link TL-WN722N v2/v3 (RTL8188EUS)"
+readme = "README.md"
+# Las tablas de inicio salen del driver rtl8xxxu del kernel (GPL-2.0-only): este programa también.
+license = "GPL-2.0-only"
+publish = false
+
+[dependencies]
+
+[profile.release]
+opt-level = 2
+debug = 1

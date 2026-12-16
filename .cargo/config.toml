@@ -1,0 +1,11 @@
+# Para compilar en una compu y llevar el programa a otra (por ejemplo, desde una Mac a un Linux):
+#   rustup target add x86_64-unknown-linux-musl
+#   cargo build --release --target x86_64-unknown-linux-musl
+# musl es una biblioteca de C chiquita que Rust trae completa: con su propio enlazador (rust-lld)
+# no hace falta un gcc de Linux, y el binario queda estático (corre en cualquier Linux x86_64).
+[target.x86_64-unknown-linux-musl]
+linker = "rust-lld"
+
+# Lo mismo para Linux en ARM de 64 bits.
+[target.aarch64-unknown-linux-musl]
+linker = "rust-lld"
