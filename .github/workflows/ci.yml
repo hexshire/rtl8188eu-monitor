@@ -15,13 +15,18 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - name: Rust
+        # Versiones fijas: con "stable", una regla de estilo nueva de Rust rompe las pruebas sin que
+        # nadie haya tocado el código.
         run: |
-          rustup toolchain install stable --profile minimal --component rustfmt,clippy
-          rustup default stable
+          rustup toolchain install 1.82.0 --profile minimal
+          rustup toolchain install 1.100.1 --profile minimal --component rustfmt,clippy
+          rustup default 1.100.1
           rustup target add x86_64-unknown-linux-musl aarch64-unknown-linux-musl
       - run: cargo fmt --check
       - run: cargo clippy --all-targets -- -D warnings
       - run: cargo test
+      - name: También con la versión mínima que promete el README
+        run: cargo +1.82.0 test
       - run: cargo build --release --target x86_64-unknown-linux-musl
       - run: cargo build --release --target aarch64-unknown-linux-musl
       - name: Sin la antena, el panel contesta y rtlmon0 entrega tramas

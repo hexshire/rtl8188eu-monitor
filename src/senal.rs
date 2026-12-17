@@ -77,7 +77,7 @@ fn pares_agc(m: &[&Muestra]) -> String {
         *c.entry((x.agc >> 5, x.agc & 0x1f)).or_default() += 1;
     }
     let mut v: Vec<_> = c.into_iter().collect();
-    v.sort_by(|a, b| b.1.cmp(&a.1));
+    v.sort_by_key(|a| std::cmp::Reverse(a.1));
     if v.is_empty() {
         return "(ninguna CCK)".into();
     }
@@ -134,7 +134,7 @@ impl Diagnostico {
             .iter()
             .filter(|(_, v)| v.len() >= minimo)
             .collect();
-        origenes.sort_by(|a, b| b.1.len().cmp(&a.1.len()));
+        origenes.sort_by_key(|a| std::cmp::Reverse(a.1.len()));
         if origenes.is_empty() {
             return format!("ningún transmisor llegó a {minimo} tramas sanas\n");
         }

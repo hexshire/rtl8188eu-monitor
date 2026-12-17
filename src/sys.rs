@@ -13,7 +13,7 @@ use std::os::raw::{c_int, c_short, c_ulong};
 extern "C" {
     pub fn ioctl(fd: c_int, pedido: c_ulong, ...) -> c_int;
     pub fn poll(fds: *mut PollFd, cantidad: c_ulong, espera_ms: c_int) -> c_int;
-    pub fn signal(senal: c_int, manejador: usize) -> usize;
+    pub fn signal(senal: c_int, manejador: extern "C" fn(c_int)) -> usize;
     pub fn socket(familia: c_int, tipo: c_int, protocolo: c_int) -> c_int;
 }
 

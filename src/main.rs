@@ -47,10 +47,10 @@ extern "C" fn al_recibir_senal(_: i32) {
 
 pub fn atrapar_senales() {
     unsafe {
-        sys::signal(sys::SIGINT, al_recibir_senal as usize);
-        sys::signal(sys::SIGTERM, al_recibir_senal as usize);
+        sys::signal(sys::SIGINT, al_recibir_senal);
+        sys::signal(sys::SIGTERM, al_recibir_senal);
         // Si se corta el SSH llega SIGHUP: también terminar bien (devolviendo la antena).
-        sys::signal(sys::SIGHUP, al_recibir_senal as usize);
+        sys::signal(sys::SIGHUP, al_recibir_senal);
     }
 }
 
